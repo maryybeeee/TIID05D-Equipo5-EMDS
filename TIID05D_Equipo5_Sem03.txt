@@ -1,0 +1,665 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{pgf-pie}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\usepackage{csquotes}
+
+
+\addbibresource{referencias.bib}
+
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdftitle={Tarea 03 - Estándares de Calidad - Equipo 5},
+    pdfauthor={Equipo 5 TII05D}
+}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{EMDS — Tarea 03 | TII05D | Equipo 5}}
+\fancyhead[R]{\small\textit{UPA 2026}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+\setstretch{1.3}
+
+\titleformat{\section}[block]{\large\bfseries\color{blue!70!black}}{{\thesection.}}{0.5em}{}[\titlerule]
+\titleformat{\subsection}[block]{\normalsize\bfseries}{{\thesubsection}}{0.5em}{}
+
+\definecolor{upablue}{RGB}{0,82,155}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{alertred}{RGB}{200,50,50}
+\definecolor{okgreen}{RGB}{50,150,50}
+\definecolor{warnyellow}{RGB}{200,150,0}
+
+
+\begin{document}
+
+
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+{\large \textbf{UNIVERSIDAD POLITÉCNICA DE AGUASCALIENTES}}\\[0.3cm]
+{\normalsize Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital}\\[0.2cm]
+{\normalsize Grupo: TII05D | Cuatrimestre: 5°}\\[1.2cm]
+
+\rule{\textwidth}{1.5pt}\\[0.4cm]
+{\LARGE \textbf{Tarea 03 — Trabajo en Equipo}}\\[0.3cm]
+{\Large \textbf{Aplicación de Estándares de Calidad}}\\[0.2cm]
+{\large al Proyecto Integrador: \textit{App de Tareas y Notas Estilo Todoist}}\\[0.3cm]
+\rule{\textwidth}{1.5pt}\\[1.0cm]
+
+{\normalsize \textbf{Asignatura:} Estándares y Métricas para el Desarrollo de Software (E-EMDS-2)}\\[0.2cm]
+{\normalsize \textbf{Docente:} Dr(c). Raúl Alejandro Velásquez Ortiz}\\
+
+\textbf{Integrantes del Equipo 5}\\[0.4cm]
+\begin{tabular}{lll}
+\toprule
+\textbf{Nombre completo} & \textbf{Matrícula} & \textbf{Rol} \\
+\midrule
+Bernal Valdez María Fernanda & UP240902 & Líder \\
+Osorio López Lena Omar & UP240425 & QA Tester \\
+Palomino Badillo Yhael & UP240548 & Developer \\
+Aguilar Santacruz Ángel Maximiliano & UP240560 & Documentador \\
+Eduardo Manuel Gonzalez Rubio & UP240964 & Investigación y Apoyo Técnico \\
+\bottomrule
+\end{tabular}\\[1.0cm]
+{\normalsize \textbf{Repositorio GitHub:}}\\
+{\small \url{https://github.com/maryybeeee/TIID05D-Equipo5-EMDS.git}}\\[0.6cm]
+
+{\normalsize Aguascalientes, Ags., México}\\
+{\normalsize Mayo 2026}
+
+\end{center}
+\end{titlepage}
+
+
+\newpage
+\thispagestyle{fancy}
+\tableofcontents
+\newpage
+
+\section{Introducción}
+
+
+En el marco de la asignatura \textit{Estándares y Métricas para el Desarrollo de Software}, el equipo eligió como proyecto integrador una aplicación de gestión de tareas y notas al estilo Todoist (categoría~14 del catálogo institucional), cuyo referente open-source es \textbf{Vikunja} (\url{https://github.com/go-vikunja/vikunja}). La elección se sustenta en la riqueza de funcionalidades que ofrece el gestor de tareas: autenticación, creación y priorización de listas, asignación a usuarios, recordatorios y sincronización en tiempo real, todas ellas fuentes de métricas de calidad relevantes.
+
+El presente documento constituye el \textbf{primer entregable formal del proyecto integrador} y tiene como objetivo aplicar, de manera sistemática y justificada, los marcos de calidad estudiados en la Semana~3: la norma \textit{ISO/IEC~25010:2023} para la priorización de características de calidad, \textit{ISO/IEC~25023:2016} para la definición de KPIs medibles, \textit{IEEE~730-2014} para la redacción del Plan SQA preliminar, y un análisis comparativo de modelos de madurez (CMMI~v2.0, MoProSoft y la familia ISO/IEC~33000).
+
+La estructura del documento sigue la rúbrica establecida: descripción técnica del proyecto (§2.1), análisis ISO/IEC~25010 (§2.2), KPIs ISO/IEC~25023 (§2.3), Plan SQA IEEE~730 (§2.4), recomendación de modelo de madurez (§2.5) y matriz de riesgos de calidad (§2.6). Cada sección fue construida en equipo con distribución de liderazgo por subsección, según se detalla en los Aportes Individuales (§4).
+
+
+\section{Desarrollo}
+
+
+
+\subsection{Descripción del Proyecto Integrador}
+
+
+\subsubsection{Identificación general}
+
+\begin{table}[H]
+\centering
+\caption{Ficha de identificación del proyecto integrador.}
+\label{tab:ficha}
+\begin{tabular}{ll}
+\toprule
+\textbf{Campo} & \textbf{Valor} \\
+\midrule
+Nombre en el catálogo & App de tareas/notas estilo Todoist \\
+Número en catálogo & 14 \\
+Tipo & A — Proyecto propio del equipo \\
+Referencia open-source & Vikunja v0.23 (\url{github.com/go-vikunja/vikunja}) \\
+Stack tecnológico & React + TypeScript (frontend), Node.js + Express (backend) \\
+Base de datos & PostgreSQL 15 \\
+Control de versiones & Git / GitHub  \\
+Entorno de despliegue & Docker Compose (local) / Railway (staging) \\
+Mercado objetivo & México (usuarios de habla hispana, PyMEs y estudiantes) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Contexto de uso y usuarios objetivo}
+
+La aplicación surge como respuesta a la necesidad de estudiantes universitarios y equipos de trabajo pequeños de contar con un gestor de tareas ligero, en español y sin suscripción de pago. Los \textbf{usuarios objetivo} son: (a) estudiantes de nivel superior que organizan su carga académica, (b) freelancers que gestionan proyectos con múltiples clientes, y (c) microequipos de hasta 10 personas en PyMEs locales. El sistema opera como aplicación web responsiva con soporte progresivo (PWA) para instalación en dispositivos móviles.
+
+\subsubsection{Alcance estimado en historias de usuario}
+
+Las siguientes historias de usuario definen el alcance mínimo viable para el cuatrimestre:
+
+\begin{enumerate}[label=HU-\arabic*.]
+    \item Como usuario registrado, quiero crear listas de tareas con nombre y color para organizar mis proyectos.
+    \item Como usuario, quiero agregar tareas con título, descripción, fecha límite y prioridad (baja/media/alta/urgente).
+    \item Como usuario, quiero marcar tareas como completadas y filtrarlas por estado o prioridad.
+    \item Como usuario, quiero asignar tareas a otros miembros de mi espacio de trabajo.
+    \item Como usuario, quiero recibir notificaciones por correo cuando una tarea asignada se aproxima a su vencimiento.
+    \item Como administrador del espacio, quiero invitar colaboradores mediante enlace o correo.
+    \item Como usuario, quiero exportar mis tareas en formato CSV para respaldo personal.
+    \item Como usuario, quiero usar la aplicación sin conexión y sincronizar cuando recupere internet.
+\end{enumerate}
+
+\subsubsection{Diagrama de alto nivel de la arquitectura}
+
+La figura~\ref{fig:arquitectura} ilustra la arquitectura de tres capas del sistema.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=upablue, fill=blue!8, rounded corners=4pt,
+              minimum width=3.2cm, minimum height=1cm, align=center, font=\small},
+  cloud/.style={rectangle, draw=gray!60, fill=gray!10, rounded corners=4pt,
+               minimum width=2.8cm, minimum height=0.8cm, align=center, font=\small},
+  arrow/.style={->, thick, blue!60}
+]
+
+\node[box] (browser) at (0,6) {Navegador / PWA\\React + TypeScript};
+
+\node[box] (api)    at (0,4) {API REST\\Node.js + Express};
+\node[cloud] (auth) at (3.5,4) {Auth\\JWT / OAuth2};
+\node[cloud] (notif)at (-3.5,4){Notif.\\Nodemailer};
+
+\node[box] (db)     at (0,2) {PostgreSQL 15\\(Docker)};
+\node[cloud] (cache)at (3.5,2) {Redis\\(caché sesión)};
+
+\node[box] (deploy) at (0,0) {Railway (Staging)\\Docker Compose};
+
+\draw[arrow] (browser) -- (api) node[midway,right]{\tiny HTTPS};
+\draw[arrow] (api) -- (db)    node[midway,right]{\tiny SQL};
+\draw[arrow] (api) -- (auth);
+\draw[arrow] (api) -- (notif);
+\draw[arrow] (api) -- (cache);
+\draw[arrow] (db)  -- (deploy);
+\draw[arrow] (cache)-- (deploy);
+\end{tikzpicture}
+\caption{Arquitectura de alto nivel de la App de Tareas (elaboración propia).}
+\label{fig:arquitectura}
+\end{figure}
+
+
+\subsection{Análisis de Calidad con ISO/IEC 25010}
+
+
+La norma \textit{ISO/IEC~25010:2023} define un modelo de calidad de producto compuesto por ocho características principales. A continuación, el equipo asigna una prioridad relativa (\textbf{Alta / Media / Baja}) a cada característica según el contexto particular de nuestra aplicación de tareas, con justificación específica para cada caso \parencite{isoiec25010}.
+
+\begin{longtable}{>{\bfseries}p{3.4cm} p{1.5cm} p{8.5cm}}
+\caption{Priorización de las 8 características ISO/IEC 25010 para la App de Tareas.}
+\label{tab:iso25010}\\
+\toprule
+\textbf{Característica} & \textbf{Prioridad} & \textbf{Justificación específica al proyecto} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{\textit{(continuación de Tabla~\ref{tab:iso25010})}}\\
+\toprule
+\textbf{Característica} & \textbf{Prioridad} & \textbf{Justificación específica al proyecto} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Adecuación Funcional &
+\cellcolor{okgreen!25}Alta &
+El producto debe cubrir las ocho historias de usuario definidas sin omisiones ni comportamientos incorrectos. Una tarea que no se guarda o una notificación que no se envía supone un fallo directo en el propósito central de la aplicación. \\
+
+Eficiencia de Desempeño &
+\cellcolor{okgreen!25}Alta &
+Los usuarios esperan respuesta inmediata al crear o completar tareas. Se establece que el 95\% de las peticiones API deben resolverse en menos de 300~ms bajo carga nominal de 50 usuarios concurrentes. Sin esta característica, la experiencia colapsa. \\
+
+Compatibilidad &
+\cellcolor{warnyellow!35}Media &
+La aplicación debe coexistir con herramientas externas (Google Calendar, Slack) mediante webhooks. No es el diferenciador central, pero la interoperabilidad con calendarios es una funcionalidad esperada por el segmento de usuarios freelance. \\
+
+Usabilidad &
+\cellcolor{okgreen!25}Alta &
+Al dirigirse a estudiantes y equipos no técnicos, la curva de aprendizaje debe ser mínima. Se adoptan heurísticas de Nielsen (1994) y se valida con pruebas de usabilidad. Un SUS $\geq$ 75 puntos es el umbral de éxito. \\
+
+Fiabilidad &
+\cellcolor{okgreen!25}Alta &
+La pérdida de tareas por fallos del sistema es inaceptable. Se requiere disponibilidad $\geq$ 99\% mensual y recuperación automática ante caídas de la base de datos mediante réplicas en Docker. \\
+
+Seguridad &
+\cellcolor{warnyellow!35}Media &
+Dado que los usuarios almacenan información personal y laboral, se requiere cifrado en tránsito (TLS~1.3) y en reposo (AES-256). La prioridad es media porque no se manejan datos de salud ni financieros, pero el riesgo de fuga de listas de tareas privadas no es despreciable. \\
+
+Mantenibilidad &
+\cellcolor{warnyellow!35}Media &
+El equipo de cuatro personas debe iterar rápidamente durante el cuatrimestre. Se exige una cobertura de pruebas unitarias $\geq$ 60\% y un índice de complejidad ciclomática promedio $\leq$ 10 por función, medido con SonarQube. \\
+
+Portabilidad &
+\cellcolor{alertred!20}Baja &
+Inicialmente el despliegue se limita a Railway (Linux). La portabilidad a otros entornos es deseable, pero no es un requisito del cuatrimestre. Docker Compose ya facilita la reproducibilidad, por lo que no se invierte esfuerzo adicional en esta característica. \\
+\end{longtable}
+
+\subsubsection{Calidad en Uso — Características más relevantes}
+
+La norma identifica cinco características de calidad en uso: \textit{Efectividad, Eficiencia, Satisfacción, Libertad de riesgo} y \textit{Cobertura de contexto}. Para nuestra aplicación, las dos más críticas son:
+
+\begin{enumerate}
+    \item \textbf{Efectividad.} Un usuario debe poder crear, asignar y cerrar una tarea sin cometer errores no recuperables. Si la interfaz induce a borrar una tarea equivocada sin confirmación, la efectividad se deteriora. Medimos este atributo con la tasa de tareas completadas sin asistencia en pruebas de usabilidad.
+    \item \textbf{Satisfacción (específicamente Placer de uso).} Los usuarios adoptan voluntariamente la aplicación; si la experiencia no resulta agradable, simplemente migran a Todoist o Notion. El puntaje SUS y encuestas NPS (Net Promoter Score) son los instrumentos de medición principales \parencite{pressman2020}.
+\end{enumerate}
+
+
+\subsection{KPIs Medibles según ISO/IEC 25023}
+
+
+De acuerdo con \textit{ISO/IEC~25023:2016}, las métricas de calidad de producto deben asociarse a las características y subcaracterísticas del modelo SQuaRE \parencite{isoiec25023}. El equipo define los siguientes ocho KPIs, todos con fórmula, umbral numérico y herramienta de medición:
+
+\begin{longtable}{>{\small}p{2.8cm} >{\small}p{3.8cm} >{\small}p{2.2cm} >{\small}p{2.0cm} >{\small}p{2.0cm}}
+\caption{KPIs medibles según ISO/IEC 25023 para la App de Tareas.}
+\label{tab:kpis}\\
+\toprule
+\textbf{KPI / Nombre} & \textbf{Fórmula} & \textbf{Umbral} & \textbf{Característica ISO 25010} & \textbf{Herramienta} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\textit{(continuación de Tabla~\ref{tab:kpis})}}\\
+\toprule
+\textbf{KPI / Nombre} & \textbf{Fórmula} & \textbf{Umbral} & \textbf{Característica ISO 25010} & \textbf{Herramienta} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+KPI-01 Disponibilidad del sistema &
+$A = \dfrac{T_o}{T_o + T_d}$ donde $T_o$ = tiempo operativo, $T_d$ = tiempo caído &
+$A \geq 0{,}99$ (99\% mensual) &
+Fiabilidad &
+UptimeRobot / Railway Metrics \\[8pt]
+
+KPI-02 Tiempo de respuesta API &
+$\bar{t}_{95} = $ percentil 95 de latencia de peticiones POST/GET al endpoint \texttt{/tasks} &
+$\bar{t}_{95} \leq 300\ \mathrm{ms}$ &
+Eficiencia de Desempeño &
+k6 + Grafana \\[8pt]
+
+KPI-03 Completitud funcional &
+$CF = \dfrac{F_{\text{impl}}}{F_{\text{total}}} \times 100$ donde $F_{\text{impl}}$ = historias de usuario implementadas &
+$CF \geq 90\ \%$ al cierre del P1 &
+Adecuación Funcional &
+Jira / GitHub Projects \\[8pt]
+
+KPI-04 Tasa de errores en producción &
+$ER = \dfrac{E_{500}}{R_{\text{total}}} \times 1\,000$ (errores HTTP~5xx por cada 1\,000 peticiones) &
+$ER \leq 2$ &
+Fiabilidad &
+Sentry + Railway Logs \\[8pt]
+
+KPI-05 Puntuación de Usabilidad (SUS) &
+Cuestionario SUS de 10 ítems escala 1-5; $SUS = \left(\sum \text{score}\right) \times 2{,}5$ &
+$SUS \geq 75\ \text{pts}$ &
+Usabilidad &
+Encuesta digital (Google Forms) \\[8pt]
+
+KPI-06 Cobertura de pruebas unitarias &
+$Cov = \dfrac{\text{Líneas cubiertas}}{\text{Líneas totales}} \times 100$ &
+$Cov \geq 60\ \%$ en backend &
+Mantenibilidad &
+Vitest + SonarQube \\[8pt]
+
+KPI-07 Complejidad Ciclomática Promedio &
+$\bar{M} = \dfrac{\sum_{i=1}^{n} M_i}{n}$ donde $M_i$ es la complejidad de McCabe de la función $i$ &
+$\bar{M} \leq 10$ por función &
+Mantenibilidad &
+SonarQube (regla squid:S1541) \\[8pt]
+
+KPI-08 Vulnerabilidades críticas de seguridad &
+Número de vulnerabilidades catalogadas CVSS $\geq$ 7{,}0 abiertas en el repositorio &
+$Vuln_{\text{crit}} = 0$ (tolerancia cero) &
+Seguridad &
+SonarCloud / GitHub Dependabot \\
+
+\end{longtable}
+
+Los KPIs KPI-01, KPI-04 y KPI-08 corresponden a las características de prioridad \textbf{Alta}; KPI-02 también porque la eficiencia de desempeño fue catalogada alta. KPI-05 respalda Usabilidad (Alta). Los KPIs de mantenibilidad (KPI-06 y KPI-07) cubren la característica de prioridad Media. Galin (2018) subraya que la elección de umbrales numéricos realistas es más valiosa que umbrales aspiracionales que nunca se alcanzan \parencite{galin2018}.
+
+
+\subsection{Plan SQA Preliminar según IEEE 730-2014}
+
+
+El Plan de Aseguramiento de Calidad del Software (SQA) sigue la estructura definida por la norma \textit{IEEE~730-2014} \parencite{ieee730}. Se presentan las cinco secciones requeridas por la rúbrica.
+
+\subsubsection{§1 Purpose — Propósito y Alcance del Plan}
+
+El presente Plan SQA cubre el ciclo de vida del \textbf{Sprint 1 al Sprint 6} (14 semanas, del 4 de mayo al 7 de agosto de 2026) de la App de Tareas y Notas desarrollada por el Equipo~5 del grupo TII05D. El plan aplica a:
+
+\begin{itemize}[noitemsep]
+    \item El código fuente del backend (Node.js + Express) y del frontend (React + TypeScript).
+    \item Los artefactos de configuración (Docker Compose, variables de entorno, migraciones SQL).
+    \item La documentación técnica entregada en Parciales 1, 2 y 3.
+\end{itemize}
+
+\noindent\textbf{Objetivos del plan:}
+\begin{enumerate}[noitemsep]
+    \item Garantizar que los ocho KPIs definidos en §2.3 se midan al cierre de cada sprint.
+    \item Detectar defectos antes del despliegue en staging mediante revisiones de código (pull-request reviews) y análisis estático automatizado.
+    \item Proveer evidencia objetiva del nivel de calidad alcanzado para los entregables de Parcial~1 (Plan SQA) y Parcial~2 (casos de prueba).
+\end{enumerate}
+
+\subsubsection{§3 Management — Roles y Responsabilidades del Equipo}
+
+\begin{table}[H]
+\centering
+\caption{Roles del equipo de calidad según IEEE 730-2014.}
+\label{tab:roles}
+
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{7cm}|}
+\hline
+\centering\textbf{Rol SQA} &
+\centering\textbf{Integrante} &
+\centering\arraybackslash\textbf{Responsabilidades principales} \\
+\hline
+
+Líder de Proyecto / SQA Manager &
+Bernal Valdez M. F. &
+Coordinar revisiones semanales, aprobar pull requests, velar por el cumplimiento de los KPIs y comunicar desviaciones al equipo. \\
+\hline
+
+QA Tester &
+Osorio López L. O. &
+Diseñar y ejecutar casos de prueba funcionales y de regresión; operar Sentry y k6; reportar defectos en GitHub Issues con severidad asignada. \\
+\hline
+
+Developer / Responsable de Deuda Técnica &
+Palomino Badillo Y. &
+Mantener la cobertura de pruebas unitarias $\geq$~60\%; atender alertas de SonarQube; aplicar correcciones de deuda técnica antes de cada sprint review. \\
+\hline
+
+Documentador / Configuración &
+Aguilar Santacruz Á. M. &
+Mantener actualizado el repositorio \LaTeX{} del documento; gestionar el archivo de configuración Docker y las variables de entorno; redactar las bitácoras de sprint. \\
+\hline
+
+Investigación y Apoyo Técnico &
+Eduardo Manuel Gonzalez Rubio &
+Apoyar en la investigación de estándares ISO/IEC e IEEE utilizados en el documento; colaborar en la validación de métricas de calidad y revisión técnica de la estructura general del proyecto y sus riesgos asociados. \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\noindent Las revisiones de calidad se realizan cada \textbf{viernes a las 18:00~h} (sesión síncrona por Discord), con duración máxima de 45 minutos. El Dashboard de SonarCloud se revisa en cada sesión y el resumen semanal se registra en el README del repositorio.
+
+\subsubsection{§5 Standards, Practices \& Metrics — Reglas Auditables}
+
+\begin{enumerate}
+    \item \textbf{Estándar de codificación.} Todo código en TypeScript/JavaScript debe seguir la guía de estilo \textit{Airbnb ESLint} configurada en el repositorio. Ningún pull request se aprueba si ESLint reporta errores bloqueantes.
+    \item \textbf{Revisión de código.} Todo commit a la rama \texttt{main} requiere aprobación de al menos \textbf{dos} integrantes distintos al autor. Se usa la plantilla de PR definida en \texttt{.github/pull\_request\_template.md}.
+    \item \textbf{Análisis estático.} SonarQube Cloud analiza cada push a \texttt{main}. La compuerta de calidad (Quality Gate) debe pasar: cobertura $\geq$~60\%, deuda técnica $\leq$~2\% del tiempo de desarrollo acumulado, 0 vulnerabilidades críticas.
+    \item \textbf{Convenciones de commits.} Se adopta \textit{Conventional Commits v1.0} (\texttt{feat:}, \texttt{fix:}, \texttt{docs:}, \texttt{test:}, \texttt{refactor:}) para trazabilidad con issues.
+    \item \textbf{Política de ramas.} Se emplea \textit{GitHub Flow}: \texttt{main} (siempre desplegable), ramas de feature (\texttt{feature/HU-XX-descripcion}), hotfix (\texttt{hotfix/bug-descripcion}).
+    \item \textbf{Métricas a reportar.} Al cierre de cada sprint se reportan obligatoriamente: todos los KPIs de la Tabla~\ref{tab:kpis}, número de defectos abiertos/cerrados y velocidad del equipo (story points completados).
+\end{enumerate}
+
+\subsubsection{§7 Test — Estrategia de Pruebas}
+
+La estrategia de pruebas se organiza en cuatro niveles, alineados con el ISTQB Foundation Level Syllabus v4.0 \parencite{istqb2023}:
+
+\begin{table}[H]
+\centering
+\caption{Niveles de prueba definidos en el Plan SQA.}
+\label{tab:pruebas}
+\begin{tabular}{p{2.5cm} p{3.5cm} p{3.0cm} p{3.5cm}}
+\toprule
+\textbf{Nivel} & \textbf{Objetivo} & \textbf{Herramienta} & \textbf{Responsable} \\
+\midrule
+Pruebas unitarias &
+Verificar funciones puras de lógica de negocio (creación de tareas, filtros, cálculo de prioridades) &
+Vitest (backend) + React Testing Library (frontend) &
+Palomino Badillo Y. \\
+Pruebas de integración &
+Validar la comunicación entre los endpoints REST y la base de datos PostgreSQL &
+Supertest + base de datos de prueba Docker &
+Osorio López L. O. \\
+Pruebas de sistema / E2E &
+Simular flujos completos de usuario: registro, creación de lista, asignación y cierre de tarea &
+Playwright (Chrome + Firefox) &
+Osorio López L. O. \\
+Pruebas de rendimiento &
+Verificar KPI-02: $t_{95} \leq 300$~ms bajo 50 usuarios concurrentes &
+k6 + Grafana &
+Bernal Valdez M. F. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Las pruebas de regresión se ejecutan automáticamente en el pipeline de CI/CD (GitHub Actions) en cada push. El entorno de pruebas (staging) está aislado del entorno de producción mediante variables de entorno separadas.
+
+\subsubsection{§8 Problem Reporting — SLA por Severidad}
+
+Todo defecto detectado se registra como un \textit{GitHub Issue} con la etiqueta \texttt{bug} y se clasifica en cuatro niveles de severidad:
+
+\begin{table}[H]
+\centering
+\caption{SLA de atención a defectos según severidad (IEEE 730).}
+\label{tab:sla}
+\begin{tabular}{p{1.5cm} p{4.0cm} p{3.5cm} p{3.5cm}}
+\toprule
+\textbf{Severidad} & \textbf{ Descripción} & \textbf{Tiempo máx. de resolución} & \textbf{Ejemplo en el proyecto} \\
+\midrule
+\textbf{S1} Crítico &
+El sistema falla completamente o se pierden datos de usuario &
+\textbf{4 horas} (incluso fines de semana) &
+Las tareas creadas no persisten en la BD tras reiniciar el servidor \\
+\textbf{S2} Alto &
+Funcionalidad principal degradada, sin workaround razonable &
+\textbf{24 horas hábiles} &
+Las notificaciones por correo no se envían en ningún caso \\
+\textbf{S3} Medio &
+Funcionalidad secundaria afectada, existe workaround &
+\textbf{3 días hábiles} &
+El filtro por prioridad devuelve resultados en orden incorrecto \\
+\textbf{S4} Bajo &
+Problemas cosméticos o de documentación &
+\textbf{Próximo sprint} &
+Texto de botón con typo; color de badge incorrecto \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent El responsable de abrir el issue es quien detecta el defecto. El QA Tester (Osorio López) clasifica la severidad dentro de las 2~horas siguientes. Si el tiempo de resolución se supera, el Líder (Bernal Valdez) escala el defecto en la siguiente reunión de revisión.
+
+\subsection{Recomendación de Modelo de Madurez}
+
+
+\subsubsection{Análisis comparativo}
+
+Existen tres modelos de madurez de procesos de software relevantes para el contexto del equipo: \textbf{CMMI~v2.0} (CMMI Institute, 2018), \textbf{MoProSoft} (NMX-I-059-NYCE-2011) y la familia \textbf{ISO/IEC~33000}. La Tabla~\ref{tab:madurez} presenta un análisis comparativo desde cinco dimensiones \parencite{oktaba2008}.
+
+\begin{longtable}{>{\small\bfseries}p{3.0cm} >{\small}p{3.5cm} >{\small}p{3.5cm} >{\small}p{3.5cm}}
+\caption{Análisis comparativo de modelos de madurez.}
+\label{tab:madurez}\\
+\toprule
+\textbf{Dimensión} & \textbf{CMMI v2.0} & \textbf{MoProSoft (NMX-I-059)} & \textbf{ISO/IEC 33000} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\textit{(continuación de Tabla~\ref{tab:madurez})}}\\
+\toprule
+\textbf{Dimensión} & \textbf{CMMI v2.0} & \textbf{MoProSoft} & \textbf{ISO/IEC 33000} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Tamaño de organización objetivo &
+Medianas y grandes empresas; requiere infraestructura de procesos formal &
+Micro, pequeñas y medianas empresas de software en México &
+Universal; aplica desde individuos hasta corporativos \\
+
+Número de niveles &
+5 niveles de madurez (Inicial a Optimizado) &
+7 niveles de capacidad (0 a 5, más nivel preliminar) &
+6 niveles de capacidad (0 a 5) según ISO/IEC 33020 \\
+
+Costo y tiempo de certificación &
+Alto: implica consultores externos, entre \$30\,000 y \$200\,000 USD para una organización &
+Bajo-medio: el proceso de evaluación NMX-I-059 es accesible para PyMEs mexicanas ($< \$10\,000$ USD) &
+Variable; depende del organismo evaluador \\
+
+Contexto geográfico &
+EE.UU. / Europa / Asia; énfasis en contratos de defensa y TI corporativa &
+México; diseñada por la Dra. Hanna Oktaba para la industria nacional \parencite{oktaba2008} &
+Internacional, sin contexto específico \\
+
+Compatibilidad con el equipo &
+Excesiva para un equipo de 4 personas en contexto académico &
+Alta: proceso ligero, roles similares al equipo (Gerencia de Proyectos, Desarrollo, Calidad) &
+Posible como marco de referencia conceptual, pero sin guía práctica inmediata \\
+
+\end{longtable}
+
+\subsubsection{Recomendación justificada}
+
+El equipo recomienda \textbf{MoProSoft (NMX-I-059-NYCE-2011)} como modelo de madurez para el contexto del proyecto, por las siguientes razones:
+
+\begin{enumerate}
+    \item \textbf{Adecuación al tamaño.} MoProSoft fue diseñado explícitamente para organizaciones de software de hasta 50 personas, con equipos de proyecto típicos de 3 a 6 integrantes; precisamente nuestro contexto de 4 personas.
+    \item \textbf{Contexto nacional.} El mercado objetivo de la aplicación es México (estudiantes y PyMEs). La norma MoProSoft está homologada como norma mexicana (NMX-I-059), lo que facilita su adopción por clientes y evaluadores locales.
+    \item \textbf{Proceso Category~2 (Administración de Proyectos Específicos) directamente aplicable.} Los procesos \textit{APE} (Administración de Proyectos Específicos) y \textit{DSW} (Desarrollo y Mantenimiento de Software) de MoProSoft se mapean directamente a nuestros sprints y roles de equipo.
+    \item \textbf{Costo accesible.} A diferencia de CMMI~v2.0, cuya evaluación formal supera los \$30\,000~USD, una autoevaluación MoProSoft es viable dentro del presupuesto académico.
+    \item \textbf{Aspiración de nivel de capacidad 2.} El equipo aspira a alcanzar el nivel~2 de MoProSoft al cierre del cuatrimestre, equivalente a \textit{Gestionado}: proceso planificado y con seguimiento. Los KPIs definidos en §2.3 son los instrumentos de medición para validar este nivel.
+\end{enumerate}
+
+CMMI~v2.0, aunque más reconocido internacionalmente, sería aplicable únicamente si el equipo proyectara escalar a un contexto empresarial con clientes en EE.UU. o Europa. La familia ISO/IEC~33000 puede emplearse como marco conceptual para comprender los niveles de capacidad, pero carece de la guía práctica y contextualizada que MoProSoft ofrece para equipos mexicanos pequeños \parencite{pressman2020}.
+
+
+\subsection{Matriz de Riesgos de Calidad}
+
+
+La Tabla~\ref{tab:riesgos} identifica los riesgos de calidad más relevantes del proyecto, clasificados por probabilidad e impacto (B=Bajo, M=Medio, A=Alto) y con estrategia de mitigación específica \parencite{galin2018}.
+
+\begin{longtable}{>{\small}p{0.5cm} >{\small}p{3.0cm} >{\small}p{2.2cm} >{\small}p{1.0cm} >{\small}p{1.0cm} >{\small}p{5.0cm}}
+\caption{Matriz de riesgos de calidad del proyecto App de Tareas.}
+\label{tab:riesgos}\\
+\toprule
+\textbf{\#} & \textbf{Descripción del riesgo} & \textbf{Característica ISO 25010 afectada} & \textbf{Prob.} & \textbf{Imp.} & \textbf{Estrategia de mitigación} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{c}{\textit{(continuación de Tabla~\ref{tab:riesgos})}}\\
+\toprule
+\textbf{\#} & \textbf{Descripción} & \textbf{Característica afectada} & \textbf{Prob.} & \textbf{Imp.} & \textbf{Mitigación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+R-01 &
+Pérdida de datos de tareas por fallo en la conexión entre el frontend y la BD durante la sincronización offline &
+Fiabilidad (sub: Recuperabilidad) &
+\textcolor{warnyellow!70!black}{M} &
+\textcolor{alertred}{A} &
+Implementar cola de escritura local (IndexedDB) con reintentos automáticos; añadir prueba de integración E2E que simula pérdida de red durante la creación de una tarea. \\
+
+R-02 &
+Latencia superior a 300~ms en el endpoint \texttt{POST /tasks} bajo carga de 50 usuarios concurrentes debido a consultas SQL sin índices &
+Eficiencia de Desempeño &
+\textcolor{warnyellow!70!black}{M} &
+\textcolor{warnyellow!70!black}{M} &
+Agregar índices compuestos en columnas \texttt{user\_id + status + due\_date}; ejecutar prueba de carga con k6 antes del sprint review de la semana~6. \\
+
+R-03 &
+Exposición de tokens JWT en localStorage permite ataques XSS con robo de sesión &
+Seguridad (sub: Confidencialidad) &
+\textcolor{alertred}{A} &
+\textcolor{alertred}{A} &
+Migrar almacenamiento de tokens a httpOnly cookies; configurar Content-Security-Policy en el servidor Express; ejecutar análisis de SonarCloud con reglas de seguridad OWASP habilitadas. \\
+
+R-04 &
+Baja cobertura de pruebas unitarias ($< 30\%$) al cierre del Sprint~2 por priorizar funcionalidades sobre pruebas &
+Mantenibilidad (sub: Testeabilidad) &
+\textcolor{alertred}{A} &
+\textcolor{warnyellow!70!black}{M} &
+Establecer como \textit{Definition of Done}: ningún PR se fusiona si la cobertura global cae por debajo del 60\%; asignar al Developer 2~h semanales exclusivas para pruebas unitarias. \\
+
+R-05 &
+Interfaz no adaptada a lectores de pantalla, excluyendo usuarios con discapacidad visual &
+Usabilidad (sub: Accesibilidad) &
+\textcolor{warnyellow!70!black}{M} &
+\textcolor{warnyellow!70!black}{M} &
+Agregar atributos ARIA en los componentes React principales; ejecutar auditoría de accesibilidad con \textit{axe DevTools} en cada sprint; corregir al menos los errores de impacto \textit{serious} y \textit{critical} antes del Parcial~2. \\
+
+R-06 &
+Ausencia de respaldos automáticos de la BD en el entorno de staging provoca pérdida total de datos ante fallo del contenedor Docker &
+Fiabilidad (sub: Disponibilidad) &
+\textcolor{okgreen}{B} &
+\textcolor{alertred}{A} &
+Configurar un cron job en Railway que ejecute \texttt{pg\_dump} diariamente y almacene el respaldo en un bucket S3 gratuito (Backblaze B2); documentar el procedimiento de restauración y probarlo al menos una vez antes del Parcial~1. \\
+
+R-07 &
+Inconsistencia en el comportamiento de notificaciones entre la versión web y la versión PWA instalada en Android &
+Compatibilidad (sub: Interoperabilidad) &
+\textcolor{warnyellow!70!black}{M} &
+\textcolor{warnyellow!70!black}{M} &
+Definir una batería de pruebas de compatibilidad en Chrome (Android) y Safari (iOS) con Playwright mobile viewport; documentar las diferencias conocidas en el README y priorizar su resolución en el Sprint~4. \\
+
+\end{longtable}
+
+Los riesgos R-01 y R-03 son los de mayor exposición (Probabilidad $\times$ Impacto $=$ Media$\times$Alta y Alta$\times$Alta, respectivamente) y serán atendidos con prioridad en el Sprint~1.
+\clearpage
+
+\section{Conclusión Integral}
+
+
+La aplicación sistemática de los estándares de calidad al proyecto de la App de Tareas nos permitió descubrir, como equipo, que la calidad no es una característica que se añade al final del desarrollo, sino una propiedad que debe diseñarse desde el inicio. La priorización de las características de ISO/IEC~25010 obligó a que acordáramos colectivamente qué es lo más importante para nuestros usuarios: fiabilidad, usabilidad y adecuación funcional resultaron ser los pilares del producto.
+
+La definición de KPIs con umbrales numéricos (KPI-01 al KPI-08) transformó conceptos abstractos como ``el sistema debe ser rápido'' en métricas concretas: ``el percentil 95 de latencia debe ser $\leq 300$~ms, medido con k6''. Este ejercicio reveló que varios de nuestros requisitos informales carecían de criterio de aceptación medible, una deuda de diseño que habría costado mucho más resolver en etapas tardías del proyecto.
+
+La redacción del Plan SQA según IEEE~730 formalizó el reparto de responsabilidades dentro del equipo. Descubrimos que, sin un esquema claro de roles de calidad, las tareas de revisión de código y análisis estático tendían a postergarse ante la presión de entregar funcionalidades. El SLA de defectos (Tabla~\ref{tab:sla}) fue uno de los acuerdos más valiosos, pues establece compromisos concretos y medibles.
+
+La elección de MoProSoft como modelo de madurez reafirmó nuestra identidad como equipo de software de contexto mexicano: un modelo de procesos ligero, accesible económicamente y diseñado para organizaciones de nuestro tamaño resulta más útil que un marco como CMMI~v2.0, pensado para corporativos multinacionales.
+
+Finalmente, la matriz de riesgos evidenció que el mayor riesgo técnico del proyecto reside en la seguridad (R-03: tokens JWT en localStorage) y en la fiabilidad ante pérdida de conectividad (R-01). Ambos riesgos serán atendidos en el Sprint~1, lo que convierte este análisis en una hoja de ruta concreta de mejora. Los entregables de Parcial~2 (casos de prueba) y Parcial~3 (informe técnico final) se construirán sobre esta base, manteniendo la trazabilidad con los KPIs y el Plan SQA aquí definidos.
+\clearpage
+
+\section{Aportes Individuales}
+
+\begin{description}[leftmargin=0pt]
+
+\item[\textbf{Bernal Valdez María Fernanda (UP240902) — Líder}]
+Coordiné las reuniones de equipo y distribuí las subsecciones del documento. Redacté la Introducción (§1), la Conclusión integral (§3) y la sección de Plan SQA (§2.4), incluyendo la tabla de roles, la estrategia de pruebas de rendimiento con k6 y el SLA de severidad de defectos. También realicé la revisión general de coherencia y estilo del documento antes de la compilación final en \LaTeX{}. Además, generé el diagrama de arquitectura con TikZ y coordiné el repositorio privado de GitHub del proyecto.
+
+\item[\textbf{Osorio López Lena Omar (UP240425) — QA Tester}]
+Participé en la definición de los KPIs de la Tabla~\ref{tab:kpis}, con énfasis en los indicadores de fiabilidad y desempeño (KPI-01, KPI-02, KPI-04). Redacté la subsección §2.3 completa, investigando las métricas de ISO/IEC~25023 y adaptándolas al contexto de la aplicación de tareas. También diseñé los primeros borradores de la batería de pruebas E2E con Playwright descritos en §2.4.7 y contribuí en la identificación de los riesgos R-01 y R-07 de la matriz (§2.6).
+
+\item[\textbf{Palomino Badillo Yhael (UP240548) — Developer}]
+Lideré la redacción de la descripción técnica del proyecto (§2.1), incluyendo la ficha de identificación, las historias de usuario y la selección del stack tecnológico. También contribuí en la sección de análisis ISO/IEC~25010 (§2.2), justificando las características de mantenibilidad y eficiencia desde la perspectiva del desarrollo. Definí los KPIs de cobertura y complejidad ciclomática (KPI-06 y KPI-07) y describí la configuración de SonarQube para el repositorio.
+
+\item[\textbf{Aguilar Santacruz Ángel Maximiliano (UP240---) — Documentador}]
+Investigué y redacté la sección §2.5 sobre modelos de madurez, realizando la comparación entre CMMI~v2.0, MoProSoft y ISO/IEC~33000 y elaborando la recomendación justificada de MoProSoft para el contexto del equipo. Consulté la norma NMX-I-059-NYCE-2011 y los artículos de la Dra. Hanna Oktaba como fuentes primarias. También contribuí en la redacción de la matriz de riesgos (§2.6), específicamente los riesgos R-04, R-05 y R-06, y mantuve actualizado el archivo \texttt{referencias.bib} con todas las fuentes en formato APA~7.
+
+\item[\textbf{Eduardo Manuel Gonzalez Rubio (UP240964) — Investigación y Apoyo Técnico}]
+Participé en la investigación de los estándares de calidad utilizados en el documento, especialmente en las normas ISO/IEC~25010, ISO/IEC~25023 e IEEE~730-2014. También colaboré en la revisión técnica de la estructura del proyecto y en la validación de la coherencia entre los KPIs, los riesgos identificados y las características de calidad priorizadas. Además, apoyé en la organización del documento en \LaTeX{}, revisando el formato general, tablas y consistencia visual del entregable final.
+
+\end{description}
+
+
+\newpage
+\printbibliography[title={Referencias}]
+
+\end{document}
